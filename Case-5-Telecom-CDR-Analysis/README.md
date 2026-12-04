@@ -83,16 +83,16 @@ hdfs dfs -ls -R /telecom
 
 ## 7. Expected Output
 
-Reference output stated in the practical guide:
-
 ```text
 TWR101    4
-TWR310    4
+TWR310    5
 ```
 
-`TWR205` and `TWR411` have zero dropped calls, so they do not appear in the output.
+- **`TWR101` (`4` dropped calls):** `C0001`, `C0005`, `C0008`, `C0014`
+- **`TWR310` (`5` dropped calls):** `C0003`, `C0007`, `C0010`, `C0013`, `C0016`
+- **`TWR205` and `TWR411`:** Zero dropped calls, so they do not appear in the output.
 
-> **Dataset Verification Note:** Inspecting the exact 16-row `cdr_20261001.log` dataset preserved from the reference shows `4` `DROPPED` records for `TWR101` (`C0001`, `C0005`, `C0008`, `C0014`) and `5` `DROPPED` records for `TWR310` (`C0003`, `C0007`, `C0010`, `C0013`, `C0016`). Both the original dataset and the reference expected output text are preserved verbatim here without modification.
+> **Correction Note:** The original Case 5 practical notes listed `TWR310    4` in the sample output. However, the original `cdr_20261001.log` dataset (preserved here verbatim) actually contains **5** `DROPPED` records for `TWR310` (`C0003`, `C0007`, `C0010`, `C0013`, `C0016`), so running `DropCall` on `cdr_20261001.log` produces `TWR310    5`.
 
 ## 8. Result
 Successfully archived the telecom CDR dataset into HDFS (`/telecom/cdr/2026/10`) under a single-node setup (replication factor `1`), executed the `DropCall` MapReduce job across two reducer tasks using `TowerPartitioner`, verified HDFS storage, and identified the towers experiencing dropped calls (`TWR101` and `TWR310`).

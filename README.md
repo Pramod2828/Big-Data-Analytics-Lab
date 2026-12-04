@@ -148,6 +148,6 @@ hdfs dfs -cat /telecom/output/dropped_calls/part-r-*
 
 ## Author
 
-- **Name:** Tarun H R *(update or replace with your preferred author details)*
+- **Name:** `<Your Name>`
 - **GitHub:** `https://github.com/<your-username>`
 - **Email:** `<your-email@example.com>`
